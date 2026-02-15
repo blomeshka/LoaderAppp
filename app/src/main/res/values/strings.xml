@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Грузчики - Заказы</string>
+    <string name="dispatcher">Диспетчер</string>
+    <string name="loader">Грузчик</string>
+    <string name="select_role">Выберите роль</string>
+    <string name="create_order">Создать заказ</string>
+    <string name="available_orders">Доступные заказы</string>
+    <string name="my_orders">Мои заказы</string>
+    <string name="address">Адрес</string>
+    <string name="date_time">Дата и время</string>
+    <string name="description">Описание груза</string>
+    <string name="price_per_hour">Цена за час (₽)</string>
+    <string name="submit">Отправить</string>
+    <string name="take_order">Взять заказ</string>
+    <string name="order_taken">Заказ взят</string>
+    <string name="no_orders">Нет доступных заказов</string>
+    <string name="order_created">Заказ создан</string>
+    <string name="fill_all_fields">Заполните все поля</string>
+    <string name="new_order_available">Новый заказ доступен!</string>
+    <string name="logout">Выход</string>
+    <string name="active_orders">Активные заказы</string>
+    <string name="taken_by">Взял:</string>
+</resources>

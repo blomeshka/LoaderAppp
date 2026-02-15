@@ -1,0 +1,61 @@
+name: Android CI - Build APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:  # Позволяет запускать вручную
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout код
+      uses: actions/checkout@v4
+    
+    - name: Установка JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: gradle
+    
+    - name: Скачивание Gradle Wrapper JAR (если отсутствует)
+      run: |
+        if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+          echo "Gradle wrapper jar не найден, скачиваю..."
+          mkdir -p gradle/wrapper
+          curl -L https://github.com/gradle/gradle/raw/master/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
+        fi
+    
+    - name: Права на выполнение для gradlew
+      run: chmod +x gradlew
+    
+    - name: Сборка APK
+      run: ./gradlew assembleDebug --stacktrace
+    
+    - name: Подписание APK (debug)
+      run: |
+        echo "APK собран успешно!"
+        ls -lh app/build/outputs/apk/debug/
+    
+    - name: Загрузка APK как артефакт
+      uses: actions/upload-artifact@v4
+      with:
+        name: LoaderApp-debug
+        path: app/build/outputs/apk/debug/app-debug.apk
+        retention-days: 30
+    
+    - name: Создание релиза (опционально)
+      if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+      uses: softprops/action-gh-release@v1
+      with:
+        tag_name: v1.0.${{ github.run_number }}
+        name: Release v1.0.${{ github.run_number }}
+        files: app/build/outputs/apk/debug/app-debug.apk
+        draft: false
+        prerelease: false
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
